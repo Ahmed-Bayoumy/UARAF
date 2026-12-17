@@ -8,8 +8,6 @@ reference source, and estimates the probability that the candidate improves
 the search. Candidates that very likely do not improve it skip the expensive
 reference evaluation; all incumbents and Pareto points stay reference-verified.
 
-The method is described in [`docs/theory.md`](docs/theory.md).
-
 ## Install
 
 ```bash
