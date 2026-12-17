@@ -13,7 +13,6 @@ __pycache__/
 ._*
 *.md
 !README.md
-tests/conftest.py
 .continue
 .vscode
 archive/
