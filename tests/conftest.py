@@ -21,7 +21,7 @@ COSTS = [0.5, 0.2, 0.1, 0.05]
 def make_sources():
     funcs = {"hf": rosen}
     for i, b in enumerate(BIASES):
-        funcs[f"lf{i + 1}"] = (lambda bb: (lambda X: rosen(X) + bb(np.atleast_2d(X))))(b)
+        funcs[f"lf{i + 1}"] = lambda X, bias=b: rosen(X) + bias(np.atleast_2d(X))
     srcs = [Source("hf", 10, 1.0, "reference")] + [
         Source(f"lf{i + 1}", i, c) for i, c in enumerate(COSTS)]
     return srcs, funcs
