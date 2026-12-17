@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/UARAF"]
+
+[tool.hatch.build]
+exclude = [
+    "*.so",
+    "*.pyd",
+    "*.dll",
+    "*.dylib"
+]
+
+[tool.hatch.version]
+path = "src/UARAF/__init__.py"
+
+[project]
+name = "uaraf"
+dynamic = ["version"]
+description = "Uncertainty-aware relative adequacy framework: multimodel management for design optimization."
+readme = "README.md"
+authors = [
+    { name = "Ahmed H. Bayoumy", email = "ahmed.bayoumy@mail.mcgill.ca" }
+]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Development Status :: 4 - Beta",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+nn = ["torch>=2.0"]
+plot = ["matplotlib>=3.5"]
+testing = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "flake8>=6.0",
+    "flake8-pyproject>=1.2.3",
+    "mypy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ahmed-Bayoumy/UARAF"
+"Bug Tracker" = "https://github.com/Ahmed-Bayoumy/UARAF/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.mypy]
+mypy_path = "src"
+check_untyped_defs = true
+disallow_any_generics = true
+ignore_missing_imports = true
+no_implicit_optional = true
+show_error_codes = true
+strict_equality = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unreachable = true
+warn_unused_configs = true
+no_implicit_reexport = true
+
+[tool.flake8]
+max-line-length = 110
+exclude = ["archive", "notebooks", "build", ".tox"]
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = ["bad-indentation"]
